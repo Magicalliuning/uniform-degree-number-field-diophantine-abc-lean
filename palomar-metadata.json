@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "title": "Uniform-in-Degree & Explicit-Discriminant Number-Field Diophantine Laws (via All-Degrees Number-Field ABC)",
+  "repository": "Magicalliuning/uniform-degree-number-field-diophantine-abc-lean",
+  "license": "Apache-2.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "upstream_dependencies": [
+    {
+      "name": "Arithmetic",
+      "repository": "lsernau/abc-lean",
+      "rev": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "license": "MIT",
+      "declarations": [
+        "Theorems.abc_numberField_all_degrees",
+        "Theorems.abc_numberField_explicit"
+      ],
+      "independent_verification": "https://math.mit.edu/~drew/abc-lean/"
+    }
+  ],
+  "target": {
+    "source": "Uniform bounded-degree Northcott–Lehmer height gap, explicit all-degrees Fermat, generalized Fermat, and S-unit height bounds, uniform bounded-degree asymptotic Fermat theorem, and exponential discriminant growth for Fermat and integral Catalan–Pillai solvability",
+    "declarations": [
+      "M13.unconditional_uniform_bounded_degree_height_gap",
+      "M13.unconditional_explicit_all_degrees_fermat_height",
+      "M13.unconditional_explicit_all_degrees_gen_fermat_height",
+      "M13.unconditional_uniform_bounded_degree_asymptotic_fermat",
+      "M13.unconditional_uniform_bounded_degree_asymptotic_fermat_no_sixth",
+      "M13.unconditional_exponential_discriminant_growth_fermat",
+      "M13.unconditional_explicit_all_degrees_sunit_height",
+      "M13.unconditional_exponential_discriminant_growth_catalan"
+    ],
+    "msc": ["11D41", "11D61", "11G50", "11R29", "11J97"]
+  },
+  "verified_modules": {
+    "local_modules": "4/4 (+ root M13.lean)",
+    "statement_module": "M13.Statement",
+    "proof_modules": ["M13.NorthcottGap", "M13.UniformDiophantine"],
+    "audit_module": "M13.Audit",
+    "total_lines": 1487,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "errors": 0,
+    "warnings": 0,
+    "default_max_heartbeats": true,
+    "forbidden_tokens": 0
+  },
+  "submission_status": "prepared_not_submitted"
+}

@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Uniform-in-Degree & Explicit-Discriminant Number-Field Diophantine Laws (via All-Degrees Number-Field ABC)"
+  description: >-
+    Unconditional Lean 4 (v4.36.0) formalization combining lsernau/abc-lean's
+    Theorems.abc_numberField_all_degrees and Theorems.abc_numberField_explicit with a
+    self-contained proof of the Uniform Bounded-Degree Northcott–Lehmer Height Gap to
+    prove eight uniform number-field Diophantine laws: (1) uniform bounded-degree height
+    gap η(d) > 0 across all number fields [K : Q] ≤ d; (2) explicit all-degrees Fermat
+    height bound; (3) explicit all-degrees generalized Fermat height bound (1/p+1/q+1/r < 1);
+    (4a/4b) uniform bounded-degree asymptotic Fermat theorem (general & no-primitive-6th-root);
+    (5) exponential discriminant growth c₁ exp(c₂ n) ≤ |discr K| for Fermat solvability;
+    (6) explicit all-degrees S-unit equation height bound; and (7) exponential discriminant
+    growth c₁ exp(c₂ max(p,q)) ≤ |discr K| for integral Catalan–Pillai solutions x^p - y^q = 1.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D41"
+    - "11D61"
+    - "11G50"
+    - "11R29"
+    - "11J97"
+
+sources:
+  - title: "Diophantine Approximations and Value Distribution Theory / Uniform Number-Field ABC"
+    authors:
+      - "Paul Vojta"
+    year: 1987
+    note: "Lecture Notes in Mathematics 1239 (1987); Vojta (1998) A more general abc conjecture."
+  - title: "On the asymptotic Fermat's Last Theorem over number fields"
+    authors:
+      - "Nuno Freitas"
+      - "Samir Siksek"
+    year: 2015
+    note: "Invent. Math. 201 (2015), 159–206."
+
+dependencies:
+  - name: "lsernau/abc-lean"
+    url: "https://github.com/lsernau/abc-lean"
+    rev: "6b1a33c1a32933e35fb9584b09ac00f74f4eea16"
+    note: "Builds unconditionally on Theorems.abc_numberField_all_degrees and Theorems.abc_numberField_explicit (MIT-verified)."
+
+artifacts:
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  modules:
+    - "M13.Statement"
+    - "M13.NorthcottGap"
+    - "M13.UniformDiophantine"
+    - "M13.Audit"
+    - "M13"
+  theorems:
+    - name: "M13.unconditional_uniform_bounded_degree_height_gap"
+      module: "M13.NorthcottGap"
+      statement_def: "M13.UniformBoundedDegreeHeightGapStmt"
+    - name: "M13.unconditional_explicit_all_degrees_fermat_height"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.ExplicitAllDegreesFermatHeightStmt"
+    - name: "M13.unconditional_explicit_all_degrees_gen_fermat_height"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.ExplicitAllDegreesGenFermatHeightStmt"
+    - name: "M13.unconditional_uniform_bounded_degree_asymptotic_fermat"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.UniformBoundedDegreeAsymptoticFermatStmt"
+    - name: "M13.unconditional_uniform_bounded_degree_asymptotic_fermat_no_sixth"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.UniformBoundedDegreeAsymptoticFermatNoSixthStmt"
+    - name: "M13.unconditional_exponential_discriminant_growth_fermat"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.ExponentialDiscriminantGrowthFermatStmt"
+    - name: "M13.unconditional_explicit_all_degrees_sunit_height"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.ExplicitAllDegreesSUnitHeightStmt"
+    - name: "M13.unconditional_exponential_discriminant_growth_catalan"
+      module: "M13.UniformDiophantine"
+      statement_def: "M13.ExponentialDiscriminantGrowthCatalanStmt"
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"

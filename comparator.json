@@ -1,0 +1,33 @@
+{
+  "challenge_module": "M13.Statement",
+  "solution_module": "M13.UniformDiophantine",
+  "audit_module": "M13.Audit",
+  "theorem_names": [
+    "M13.unconditional_uniform_bounded_degree_height_gap",
+    "M13.unconditional_explicit_all_degrees_fermat_height",
+    "M13.unconditional_explicit_all_degrees_gen_fermat_height",
+    "M13.unconditional_uniform_bounded_degree_asymptotic_fermat",
+    "M13.unconditional_uniform_bounded_degree_asymptotic_fermat_no_sixth",
+    "M13.unconditional_exponential_discriminant_growth_fermat",
+    "M13.unconditional_explicit_all_degrees_sunit_height",
+    "M13.unconditional_exponential_discriminant_growth_catalan"
+  ],
+  "definition_names": [
+    "M13.IsRootOfUnity",
+    "M13.GloballyCoprime",
+    "M13.UniformBoundedDegreeHeightGapStmt",
+    "M13.ExplicitAllDegreesFermatHeightStmt",
+    "M13.ExplicitAllDegreesGenFermatHeightStmt",
+    "M13.UniformBoundedDegreeAsymptoticFermatStmt",
+    "M13.UniformBoundedDegreeAsymptoticFermatNoSixthStmt",
+    "M13.ExponentialDiscriminantGrowthFermatStmt",
+    "M13.ExplicitAllDegreesSUnitHeightStmt",
+    "M13.ExponentialDiscriminantGrowthCatalanStmt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}
